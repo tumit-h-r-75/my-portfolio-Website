@@ -2,149 +2,293 @@
 <!--
   Source of public/Tumit-Hasan-Resume.pdf
   To update: edit this file, open it in Chrome → Ctrl+P → "Save as PDF"
-  (Paper: A4, Margins: Default, Headers and footers: OFF), save over
-  public/Tumit-Hasan-Resume.pdf. Keep it to one page.
+  (Paper: A4, Margins: None, Background graphics: ON), save over
+  public/Tumit-Hasan-Resume.pdf.
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Tumit Hasan - Full-Stack Developer - Resume</title>
+  <title>Tumit Hasan — MERN Stack Developer — Resume</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" />
   <style>
-    @page { size: A4; margin: 11mm 16mm; }
+    @page { size: A4; margin: 0; }
+
+    :root {
+      --ink: #111511;
+      --body: #343a33;
+      --muted: #6b7166;
+      --accent: #4d7c0f;
+      --accent-soft: #ecfccb;
+      --line: #e3e7df;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      max-width: 178mm;
-      margin: 0 auto;
-      font: 9.2pt/1.4 "Inter", "Segoe UI", Arial, sans-serif;
-      color: #2b302a;
+
+    html, body {
       background: #fff;
+      color: var(--body);
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 0 15mm 12mm;
+      position: relative;
+    }
+
+    /* top accent bar */
+    .page::before {
+      content: "";
+      display: block;
+      height: 5px;
+      margin: 0 -15mm 8.5mm;
+      background: linear-gradient(90deg, #65a30d, #a3e635);
+    }
+
     a { color: inherit; text-decoration: none; }
-    h1 { font-size: 23pt; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #111511; }
-    .role { margin-top: 1mm; font-size: 11pt; font-weight: 600; color: #3f6212; }
-    .contact { margin-top: 2mm; font-size: 8.9pt; color: #4b5148; }
-    h2 {
-      margin: 3.9mm 0 1.6mm;
-      padding-bottom: 0.9mm;
-      border-bottom: 1px solid #c9cfc3;
-      font-size: 10.6pt;
-      font-weight: 700;
-      color: #3f6212;
+
+    /* ---------- header ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8mm;
+      padding-bottom: 3.8mm;
+      border-bottom: 1px solid var(--line);
     }
-    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
-    h3 { font-size: 9.8pt; font-weight: 700; color: #111511; }
-    h3 span { font-weight: 400; color: #4b5148; }
-    .side { white-space: nowrap; font-size: 8.8pt; color: #4b5148; }
-    .side a, p a { color: #3f6212; font-weight: 600; }
-    .contact a { color: #2b302a; font-weight: 500; }
-    .stack { font-size: 8.8pt; color: #5d6459; }
-    ul { margin-top: 0.8mm; padding-left: 4mm; }
-    li { margin-bottom: 0.4mm; }
-    .item + .item { margin-top: 2.1mm; }
-    .sub { margin-top: 2.2mm; }
-    .skills p + p { margin-top: 0.6mm; }
-    b { font-weight: 600; color: #111511; }
+
+    h1 {
+      font-family: "Poppins", "Inter", sans-serif;
+      font-size: 25pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .role {
+      margin-top: 2.2mm;
+      font-family: "Poppins", "Inter", sans-serif;
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact {
+      text-align: right;
+      font-size: 8.5pt;
+      line-height: 1.65;
+      color: var(--body);
+    }
+
+    .contact a { color: var(--ink); font-weight: 500; }
+    .contact .sep { color: #b6bcb1; margin: 0 1.6mm; }
+
+    /* ---------- sections ---------- */
+    section { margin-top: 5.2mm; }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin-bottom: 2.4mm;
+      font-family: "Poppins", "Inter", sans-serif;
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .summary { color: var(--body); }
+
+    /* experience */
+    .date { white-space: nowrap; font-size: 8.6pt; font-weight: 600; color: var(--muted); }
+    .job { margin-top: 1.9mm; }
+
+    /* skills */
+    .skills { display: grid; grid-template-columns: 22mm 1fr; row-gap: 0.9mm; column-gap: 3mm; }
+    .skills dt { font-weight: 600; color: var(--ink); }
+    .skills dd { color: var(--body); }
+
+    /* projects */
+    .item { margin-bottom: 2.4mm; break-inside: avoid; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4mm;
+    }
+
+    .item-title { font-weight: 700; color: var(--ink); font-size: 9.6pt; }
+    .item-title .sub { font-weight: 500; color: var(--muted); }
+
+    .links { font-size: 8.2pt; white-space: nowrap; }
+    .links a { color: var(--accent); font-weight: 600; }
+    .links .sep { color: #b6bcb1; margin: 0 1.2mm; }
+
+    .stack {
+      margin-top: 0.6mm;
+      font-size: 8.1pt;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    ul.points { margin-top: 1mm; padding-left: 4.2mm; }
+    ul.points li { margin-bottom: 0.5mm; }
+    ul.points li::marker { color: var(--accent); }
+
+    /* client work: compact two-column list */
+    .clients { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; row-gap: 1.8mm; }
+    .client .item-title { font-size: 9.1pt; }
+    .client p { margin-top: 0.4mm; }
+    .also { margin-top: 1.8mm; color: var(--muted); }
+    .also a { color: var(--accent); font-weight: 600; }
+
+    /* bottom row */
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; column-gap: 9mm; }
+    .muted { color: var(--muted); }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Tumit Hasan</h1>
-    <p class="role">Full-Stack Developer (React, Next.js, Node.js)</p>
-    <p class="contact">
-      Jashore, Bangladesh &nbsp;|&nbsp; <a href="tel:+8801611960330">+880 1611-960330</a> &nbsp;|&nbsp;
-      <a href="mailto:tumithasan1@gmail.com">tumithasan1@gmail.com</a><br />
-      <a href="https://tumit.tech">tumit.tech</a> &nbsp;|&nbsp;
-      <a href="https://github.com/tumit-h-r-75">github.com/tumit-h-r-75</a> &nbsp;|&nbsp;
-      <a href="https://www.linkedin.com/in/tumit-hasan-rafi/">linkedin.com/in/tumit-hasan-rafi</a>
-    </p>
-  </header>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Tumit Hasan</h1>
+        <p class="role">MERN Stack Developer</p>
+      </div>
+      <div class="contact">
+        Jashore, Bangladesh<span class="sep">|</span><a href="tel:+8801611960330">+880 1611-960330</a><br />
+        <a href="mailto:tumithasan1@gmail.com">tumithasan1@gmail.com</a><span class="sep">|</span><a href="https://tumit.tech">tumit.tech</a><br />
+        <a href="https://github.com/tumit-h-r-75">github.com/tumit-h-r-75</a><span class="sep">|</span><a href="https://www.linkedin.com/in/tumit-hasan-rafi/">linkedin.com/in/tumit-hasan-rafi</a>
+      </div>
+    </header>
 
-  <h2>Summary</h2>
-  <p>
-    Full-stack developer with 1+ years of professional experience at Exprovia. I currently build features for Firmivra, a
-    multi-tenant business platform, across its Next.js frontend, NestJS API and PostgreSQL database. Before that I
-    delivered client websites with React, Next.js and WordPress.
-  </p>
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Full-stack developer working professionally since 2025 at Exprovia, where I build web applications and client
+        websites. I work across the stack with React, Next.js, Node.js, NestJS, MongoDB and PostgreSQL, and take
+        features from database design to a tested, responsive interface.
+      </p>
+    </section>
 
-  <h2>Experience</h2>
-  <div class="item">
-    <div class="row">
-      <h3>Web Developer, <a href="https://exprovia.com">Exprovia</a> <span>(IT Solutions &amp; Services)</span></h3>
-      <p class="side">Aug 2025 – Present</p>
-    </div>
+    <section>
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Web Developer <span class="sub">— Exprovia, IT Solutions &amp; Services</span></p>
+          <p class="date">Aug 2025 – Present</p>
+        </div>
 
-    <div class="row sub">
-      <h3>Firmivra <span>– multi-tenant platform with a firm workspace, client portal and admin console</span></h3>
-      <p class="side">Oct 2026 – Present</p>
-    </div>
-    <p class="stack">Next.js, TypeScript, NestJS, Prisma, PostgreSQL, Zod, Tailwind CSS, Playwright</p>
-    <ul>
-      <li>Merged 161 pull requests in under three months, working in a team with code review and automated checks.</li>
-      <li>Built the firm calendar and client booking: availability, scheduling, rescheduling and cancelling, with time zone and daylight saving handling.</li>
-      <li>Built staff management, roles and permissions, firm settings, the intake form builder and Super Admin screens.</li>
-      <li>Delivered features from database to UI: package checkout with promo codes, branded tax plan PDFs, automation triggers, a QuickBooks sync preview and the audit log.</li>
-      <li>Wrote database migrations, API tests and Playwright browser tests for the features I shipped.</li>
-    </ul>
+        <div class="job">
+          <p class="item-title">Firmivra <span class="sub">— multi-tenant SaaS platform for service firms and their clients</span></p>
+          <p class="stack">Next.js · TypeScript · NestJS · Prisma · PostgreSQL · Playwright</p>
+          <ul class="points">
+            <li>Built appointments for firms and clients: calendar, staff availability, booking, rescheduling and time zones.</li>
+            <li>Developed package checkout with add-ons, promo codes and invoices, and branded PDF export for tax plans.</li>
+            <li>Built staff accounts, roles and permissions, firm settings, the intake form builder and an audit log.</li>
+            <li>Added workflow automation triggers and a preview step for the first QuickBooks sync.</li>
+            <li>Wrote database migrations, API tests and browser tests, and shipped through code review in a shared codebase.</li>
+          </ul>
+        </div>
 
-    <div class="row sub"><h3>Client websites</h3></div>
-    <ul>
-      <li>Built and maintained responsive websites for clients in several industries with React, Next.js and WordPress.</li>
-      <li>Customised WordPress themes and plugins, connected third-party APIs and improved speed and SEO.</li>
-    </ul>
+        <div class="job">
+          <p class="item-title">Client websites</p>
+          <ul class="points">
+            <li>Deliver and maintain responsive websites with React, Next.js and WordPress, from design handoff to launch.</li>
+            <li>Build custom WordPress plugins and connect third-party APIs, with attention to speed, SEO and accessibility.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>JavaScript (ES6+), TypeScript, PHP</dd>
+        <dt>Frontend</dt>
+        <dd>React, Next.js, Tailwind CSS, TanStack Query, React Router, Framer Motion</dd>
+        <dt>Backend</dt>
+        <dd>Node.js, Express, NestJS, REST APIs, MongoDB, PostgreSQL, Prisma, JWT, Firebase Auth, Stripe</dd>
+        <dt>CMS</dt>
+        <dd>WordPress, WooCommerce, Elementor Pro, JetEngine, ACF, custom plugins</dd>
+        <dt>Tools</dt>
+        <dd>Git, GitHub, Docker, Playwright, Figma, Vercel, Netlify, Firebase Hosting, Cloudinary</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Kaimana <span class="sub">— AI-powered coding practice and contest platform</span></p>
+          <p class="links"><a href="https://kaimana.vercel.app/">Live</a><span class="sep">·</span><a href="https://github.com/tumit-h-r-75/Kaimana">GitHub</a></p>
+        </div>
+        <p class="stack">Next.js · TypeScript · Express · MongoDB · Socket.IO</p>
+        <ul class="points">
+          <li>Online judge that runs Python, C++, JavaScript and TypeScript submissions against hidden test cases.</li>
+          <li>AI coach with tiered hints and Big-O analysis, plus live contests with a real-time leaderboard.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">AppOrbit <span class="sub">— tech product discovery platform</span></p>
+          <p class="links"><a href="https://app-orbit-tumit.web.app/">Live</a><span class="sep">·</span><a href="https://github.com/tumit-h-r-75/App-orbit-client">Client</a><span class="sep">·</span><a href="https://github.com/tumit-h-r-75/app-orbit-server">Server</a></p>
+        </div>
+        <p class="stack">React · Express · MongoDB · Stripe · JWT</p>
+        <ul class="points">
+          <li>User, moderator and admin dashboards with role-based access, and Stripe premium subscriptions with coupons.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Client Work</h2>
+      <div class="clients">
+        <div class="client">
+          <p class="item-title">South East Flyer <span class="sub">— airport shuttle, Melbourne</span></p>
+          <p>Custom WordPress booking plugin with seat limits, dynamic fares and add-ons. <a class="links" href="https://southeastflyer.com.au"><span style="color:var(--accent);font-weight:600">Live</span></a></p>
+        </div>
+        <div class="client">
+          <p class="item-title">El Royale Hotel &amp; Resort <span class="sub">— Next.js</span></p>
+          <p>Hotel site with an interactive resort map, room booking and guest portal. <a class="links" href="https://el-royale-hote.vercel.app/"><span style="color:var(--accent);font-weight:600">Live</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div>
+        <h2>Education</h2>
+        <div class="item-head">
+          <p class="item-title">Diploma in Computer Science &amp; Technology</p>
+          <p class="date">2022 – 2025</p>
+        </div>
+        <p>Satkhira Govt Polytechnic Institute</p>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <p>Bangla (native), English (fluent)<br />Hindi (intermediate)</p>
+      </div>
+    </section>
   </div>
-
-  <h2>Projects</h2>
-  <div class="item">
-    <div class="row">
-      <h3>Kaimana <span>– AI-powered coding practice and contest platform</span></h3>
-      <p class="side"><a href="https://kaimana.vercel.app/">Live</a> | <a href="https://github.com/tumit-h-r-75/Kaimana">GitHub</a></p>
-    </div>
-    <p class="stack">Next.js, TypeScript, Express, MongoDB, Socket.IO</p>
-    <ul>
-      <li>Online judge that runs Python, C++, JavaScript and TypeScript submissions against hidden test cases.</li>
-      <li>AI coach with step-by-step hints and complexity analysis, plus live contests with a real-time leaderboard.</li>
-    </ul>
-  </div>
-  <div class="item">
-    <div class="row">
-      <h3>AppOrbit <span>– tech product discovery platform</span></h3>
-      <p class="side"><a href="https://app-orbit-tumit.web.app/">Live</a> | <a href="https://github.com/tumit-h-r-75/App-orbit-client">Client</a> | <a href="https://github.com/tumit-h-r-75/app-orbit-server">Server</a></p>
-    </div>
-    <p class="stack">React, Express, MongoDB, Stripe, JWT</p>
-    <ul>
-      <li>Separate user, moderator and admin dashboards, with Stripe premium subscriptions and coupons.</li>
-    </ul>
-  </div>
-  <div class="item">
-    <div class="row">
-      <h3>South East Flyer <span>– airport shuttle booking site, Melbourne</span></h3>
-      <p class="side"><a href="https://southeastflyer.com.au">Live</a></p>
-    </div>
-    <p class="stack">WordPress, PHP</p>
-    <ul>
-      <li>Custom booking plugin with seat-limited trips, dynamic fares and add-ons.</li>
-    </ul>
-  </div>
-
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>Languages:</b> TypeScript, JavaScript, PHP</p>
-    <p><b>Frontend:</b> React, Next.js, Tailwind CSS, TanStack Query, Framer Motion</p>
-    <p><b>Backend:</b> Node.js, NestJS, Express, REST APIs, Prisma, PostgreSQL, MongoDB, JWT, Firebase Auth, Stripe</p>
-    <p><b>CMS:</b> WordPress (custom plugins), WooCommerce, Elementor Pro, JetEngine, ACF</p>
-    <p><b>Tools:</b> Git, GitHub, Playwright, Docker, Figma, Vercel, Firebase Hosting, Cloudinary</p>
-  </div>
-
-  <h2>Education</h2>
-  <div class="row">
-    <h3>Diploma in Computer Science &amp; Technology <span>– Satkhira Govt Polytechnic Institute</span></h3>
-    <p class="side">2022 – 2025</p>
-  </div>
-
-  <h2>Languages and activities</h2>
-  <p>Bangla (native), English (fluent), Hindi (intermediate). Vice-captain, Bipanon Cricket Team, Jashore First Division.</p>
 </body>
 </html>
