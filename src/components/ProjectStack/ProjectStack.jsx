@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import useMediaQuery from "../../lib/useMediaQuery";
 import { isLiteMode } from "../../lib/perf";
+import { sizedImage } from "../../lib/image";
 import "./ProjectStack.css";
 
 // "Kaimana – AI-Powered Coding Platform" → title "Kaimana", category "AI-Powered Coding Platform"
@@ -59,8 +60,8 @@ const ProjectStackCard = forwardRef(({ project, index, scrollY, timing, stacked 
       ref={ref}
       className="psc-card"
       // stacked cards overlap, so they slide in without fading (no see-through moment)
-      initial={stacked ? { y: 60 } : { opacity: 0, y: 50 }}
-      whileInView={stacked ? { y: 0 } : { opacity: 1, y: 0 }}
+      initial={stacked ? { y: 60 } : { opacity: 0, y: 80, rotateX: 38, transformPerspective: 1400 }}
+      whileInView={stacked ? { y: 0 } : { opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       style={
@@ -95,7 +96,7 @@ const ProjectStackCard = forwardRef(({ project, index, scrollY, timing, stacked 
         </div>
 
         <Link to={detailsUrl} className="psc-shot" aria-label={`Open ${title} case study`}>
-          <img src={project.image} alt={title} loading="lazy" decoding="async" />
+          <img src={sizedImage(project.image, 900)} alt={title} loading="lazy" decoding="async" />
         </Link>
 
         <div className="psc-specs">

@@ -13,6 +13,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import DecryptLabel from "../components/DecryptLabel";
+import { sizedImage } from "../lib/image";
 import SiteLoader from "../components/SiteLoader/SiteLoader";
 import { publicApi } from "../lib/publicApi";
 import { getTechIcon, cleanTechName } from "../lib/techIcons";
@@ -125,7 +126,7 @@ const ProjectDetails = () => {
         className="relative mb-6 overflow-hidden rounded-[2rem] border border-white/15 bg-zinc-900/30 shadow-[0_0_60px_rgba(0,0,0,0.35)]"
       >
         <img
-          src={project.image}
+          src={sizedImage(project.image, 1400)}
           alt={project.name}
           className="h-[240px] w-full object-cover object-top md:h-[420px]"
         />

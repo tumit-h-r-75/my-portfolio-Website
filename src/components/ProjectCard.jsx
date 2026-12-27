@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaGithub, FaExternalLinkAlt, FaCheckCircle } from "react-icons/fa";
 import { getTechIcon, cleanTechName } from "../lib/techIcons";
+import { sizedImage } from "../lib/image";
 import "./ProjectCard.css";
 
 const ProjectCard = ({ project }) => {
@@ -27,7 +28,7 @@ const ProjectCard = ({ project }) => {
       <div className="pc-card">
         {/* screenshot banner */}
         <Link to={`/projects/${project.id}`} className="pc-banner" aria-label={`Open ${project.name}`}>
-          <img src={project.image} alt={project.name} loading="lazy" />
+          <img src={sizedImage(project.image, 900)} alt={project.name} loading="lazy" />
           <div className="pc-banner-fade" />
           <span className="pc-num">0{project.serial || project.id}</span>
           <div className="pc-banner-links">
