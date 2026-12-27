@@ -19,7 +19,7 @@ import { SiMongodb, SiExpress, SiTypescript, SiTailwindcss } from "react-icons/s
 import { motion, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
 import banner from "../assets/myImg.webp";
 import { IntroContext } from "../context/IntroContext";
-import { isLiteMode, isLowEnd } from "../lib/perf";
+import { can3D, isLiteMode, isLowEnd } from "../lib/perf";
 import { RESUME_URL, RESUME_FILENAME } from "../lib/resume";
 import "./Banner.css";
 
@@ -234,7 +234,8 @@ const Banner = () => {
             animate={state}
             className="relative order-2 text-left lg:order-1"
           >
-            {/* floating tech tag */}
+            {/* flat version only: the 3D stack replaces these decorations */}
+            {!can3D && (<>
             <motion.div variants={item} className="banner-float-tag hidden lg:flex">
               <span className="dot" />
               <span>MERN Stack</span>
@@ -253,6 +254,7 @@ const Banner = () => {
               <span className="radar-blip b2" />
               <span className="radar-dot" />
             </div>
+            </>)}
 
             <motion.div variants={item} className="banner-badge">
               <span className="banner-badge-dot" /> SYSTEM ONLINE
@@ -319,7 +321,15 @@ const Banner = () => {
             </motion.div>
           </motion.div>
 
-          {/* ---------- RIGHT (HUD) ---------- */}
+          {/* ---------- RIGHT: 3D stack (drawn by Stage3D) or the flat HUD ---------- */}
+          {can3D ? (
+            <div
+              className="banner-stage-slot order-1 lg:order-2"
+              data-stage-slot
+              role="img"
+              aria-label="3D model of the MERN stack: React, Express, Node and MongoDB layers with a portrait of Tumit Hasan on top"
+            />
+          ) : (
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             animate={introReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.96 }}
@@ -447,6 +457,7 @@ const Banner = () => {
               </motion.div>
             </div>
           </motion.div>
+          )}
         </div>
 
         {/* ---------- feature cards ---------- */}
