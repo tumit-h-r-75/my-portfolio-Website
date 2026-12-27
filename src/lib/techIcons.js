@@ -83,6 +83,10 @@ import {
   SiDotnet,
   SiGo,
   SiRust,
+  SiElementor,
+  SiReactquery,
+  SiReactrouter,
+  SiWoo,
 } from "react-icons/si";
 
 /**
@@ -92,6 +96,10 @@ import {
  * Keys are normalized: lowercase, letters/numbers only.
  */
 const REGISTRY = [
+  { match: ["react router"], label: "React Router", icon: SiReactrouter, color: "#F44250" },
+  { match: ["tanstack", "tanstack query", "react query"], label: "TanStack Query", icon: SiReactquery, color: "#FF4154" },
+  { match: ["elementor"], label: "Elementor", icon: SiElementor, color: "#E2498A" },
+  { match: ["woocommerce"], label: "WooCommerce", icon: SiWoo, color: "#A986D9" },
   { match: ["react", "reactjs"], label: "React", icon: SiReact, color: "#61DAFB" },
   { match: ["nextjs", "next"], label: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
   { match: ["vue", "vuejs"], label: "Vue.js", icon: SiVuedotjs, color: "#4FC08D" },

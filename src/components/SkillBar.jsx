@@ -69,6 +69,13 @@ const normalizeSkill = (skill) => {
   };
 };
 
+const SkillIcon = ({ skill }) =>
+  skill.imageUrl ? (
+    <img src={skill.imageUrl} alt="" loading="lazy" decoding="async" />
+  ) : (
+    <skill.icon className={skill.color} style={skill.style} />
+  );
+
 const SkillBar = () => {
   const { skillRef } = useContext(NavigateContext);
   const sectionRef = useRef(null);
@@ -116,6 +123,10 @@ const SkillBar = () => {
   const count = categories.length;
   const step = 360 / Math.max(count, 3);
 
+  useEffect(() => {
+    if (loadedFromDb) sectionRef.current.dispatchEvent(new Event("contentloaded", { bubbles: true }));
+  }, [loadedFromDb, count]);
+
   // scrolling turns the ring one card at a time; the headline slides behind it
   useScene(sectionRef, (rect, vh) => {
     const p = clamp01(-rect.top / Math.max(rect.height - vh, 1));
@@ -145,14 +156,19 @@ const SkillBar = () => {
               <li key={cat.title} className="sk-card" style={{ "--a": `${i * step}deg` }}>
                 <div className={`sk-front${cat.skills.length > 6 ? " is-many" : ""}`}>
                   <h3>{cat.title}</h3>
+                  <div className="sk-tiles" aria-hidden="true">
+                    <div>
+                      {cat.skills.slice(0, 3).map((skill) => (
+                        <span key={skill.name}>
+                          <SkillIcon skill={skill} />
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                   <ul>
                     {cat.skills.map((skill) => (
-                      <li key={skill.name}>
-                        {skill.imageUrl ? (
-                          <img src={skill.imageUrl} alt="" loading="lazy" decoding="async" />
-                        ) : (
-                          <skill.icon className={skill.color} style={skill.style} />
-                        )}
+                      <li key={skill.name} style={{ "--level": `${skill.level || 0}%` }}>
+                        <SkillIcon skill={skill} />
                         <span>{skill.name}</span>
                         {skill.level ? <b>{skill.level}%</b> : null}
                       </li>
