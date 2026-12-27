@@ -11,3 +11,4 @@
   transform: rotateX(42deg);
   transform-origin: 50% 0;
 }
+@media (max-width: 640px) { .ft-floor { height: 100px; } .ft-floor p { font-size: 13.2vw; } }

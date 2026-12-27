@@ -72,6 +72,15 @@ const ChatBot = () => {
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef(null);
+  const [atTop, setAtTop] = useState(true);
+
+  // on phones the button would sit on the hero buttons, so it waits until those are scrolled away
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < window.innerHeight * 0.35);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -120,7 +129,9 @@ const ChatBot = () => {
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         aria-label="Open chat assistant"
-        className="fixed bottom-5 right-5 z-[85] flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-400 text-black shadow-[0_10px_30px_rgba(163,230,53,0.35)] md:bottom-8 md:right-8"
+        className={`fixed bottom-4 right-4 z-[85] flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-400 text-black shadow-[0_10px_30px_rgba(163,230,53,0.35)] transition-[opacity,visibility] duration-300 md:bottom-8 md:right-8 md:h-14 md:w-14 ${
+          atTop && !open && location.pathname === "/" ? "max-md:invisible max-md:opacity-0" : ""
+        }`}
       >
         <AnimatePresence mode="wait">
           {open ? (

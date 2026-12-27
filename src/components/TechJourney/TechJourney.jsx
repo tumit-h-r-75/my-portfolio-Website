@@ -88,10 +88,12 @@ const TechJourney = () => {
     cardRefs.current.forEach((card, i) => {
       const d = i - at; // 0 = right in front of us, negative = already behind the camera
       const dir = i % 2 ? 1 : -1;
-      const opacity = d < 0 ? clamp01(1.15 + d * 4) : clamp01(1.35 - d * 0.42);
+      // cards stay solid while they fly past, so two texts never show through each other
+      const opacity = d < 0 ? clamp01((0.6 + d) * 6) : clamp01(1.75 - d * 0.5);
+      const x = d < 0 ? -d * dir * Math.max(side * 4.5, 750) : d * dir * side;
       card.style.visibility = opacity ? "visible" : "hidden";
       card.style.opacity = opacity;
-      card.style.transform = `translate3d(${(d * dir * side).toFixed(1)}px, 0, ${(-d * GAP).toFixed(1)}px) rotateY(${(clamp01(Math.abs(d)) * -dir * 24).toFixed(2)}deg)`;
+      card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${(-d * GAP).toFixed(1)}px) rotateY(${(clamp01(Math.abs(d)) * -dir * 24).toFixed(2)}deg)`;
       card.style.zIndex = commits.length - i;
     });
   });
@@ -103,7 +105,9 @@ const TechJourney = () => {
       </div>
       <div ref={sectionRef} className="tj" style={{ "--n": commits.length }}>
         <div className="tj-pin">
-          <div ref={floorRef} className="tj-floor" aria-hidden="true" />
+          <div className="tj-ground" aria-hidden="true">
+            <div ref={floorRef} className="tj-floor" />
+          </div>
           <ol className="tj-cards">
             {commits.map((c, i) => {
               const Icon = c.icon;

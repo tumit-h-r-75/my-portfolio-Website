@@ -25,7 +25,17 @@
   -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
   mask-image: radial-gradient(closest-side, #000, transparent);
 }
-.tj-cards { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* the road fades out before the next section starts */
+.tj-ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: inherit;
+  perspective-origin: inherit;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 97%);
+  mask-image: linear-gradient(#000 72%, transparent 97%);
+}
+.tj-cards { z-index: 1; position: absolute; inset: 0; transform-style: preserve-3d; }
 .tj-card {
   position: absolute;
   left: 50%;
@@ -72,7 +82,7 @@
 @media (prefers-reduced-motion: reduce) {
   .tj { height: auto; }
   .tj-pin { position: static; height: auto; }
-  .tj-floor { display: none; }
+  .tj-ground { display: none; }
   .tj-cards { position: static; display: grid; gap: 1.5rem; justify-content: center; }
   .tj-card { position: static; margin: 0; translate: none; }
 }

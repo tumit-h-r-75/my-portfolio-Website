@@ -25,8 +25,8 @@ const Education = () => {
   // the book opens while it scrolls into view
   useScene(stageRef, (rect, vh) => {
     const open = smooth((vh * 0.92 - rect.top) / (vh * 0.62));
-    bookRef.current.style.setProperty("--fold", `${(84 - open * 76).toFixed(2)}deg`);
-    bookRef.current.style.transform = `rotateX(${(34 - open * 26).toFixed(2)}deg)`;
+    bookRef.current.style.setProperty("--fold", `${(70 - open * 62).toFixed(2)}deg`);
+    bookRef.current.style.transform = `translate3d(0, ${((1 - open) * 90).toFixed(1)}px, ${((open - 1) * 900).toFixed(1)}px) rotateX(${(34 - open * 26).toFixed(2)}deg)`;
   });
 
   return (

@@ -91,7 +91,7 @@
 .hx-stack { left: 60%; transform: translate3d(40vw, 0, -700px) rotateY(-60deg); opacity: 0; }
 .hx-dev {
   left: 50%;
-  bottom: 10%;
+  bottom: 15%;
   font-size: clamp(6rem, 14vw, 13.5rem);
   color: #a3e635;
   text-shadow: 1px 1px 0 #6fa31c, 2px 2px 0 #689a19, 3px 3px 0 #619117, 4px 4px 0 #5a8715, 5px 5px 0 #537e12,

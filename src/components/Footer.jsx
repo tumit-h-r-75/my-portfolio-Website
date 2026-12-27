@@ -33,7 +33,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-[#050505] pt-20 pb-10 overflow-hidden border-t border-white/5">
+    <footer className="relative bg-[#050505] pt-20 pb-24 md:pb-10 overflow-hidden border-t border-white/5">
       {/* Background Subtle Glow */}
       <div className="glow-blob -top-20 left-1/2 -translate-x-1/2 w-[460px] max-w-full h-[260px]" />
 
@@ -176,7 +176,7 @@ const Footer = () => {
       <div className="ft-floor" aria-hidden="true"><p>Tumit Hasan</p></div>
 
       <div className="max-w-[96rem] mx-auto px-6 lg:px-12 relative z-10">
-        <div className="footer-bottom pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="footer-bottom pt-8 md:pr-24 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-zinc-500 text-sm text-center md:text-left">
             &copy; {new Date().getFullYear()}{" "}
             <DecryptLabel
