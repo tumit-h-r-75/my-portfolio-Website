@@ -1,0 +1,53 @@
+.st-tour { position: relative; padding: 5rem 1.5rem; }
+
+.st-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+.st-heading span { color: #a3e635; }
+
+.st-list { display: grid; gap: 2.5rem; margin-top: 2rem; }
+
+.st-name {
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: clamp(3.6rem, 9vw, 8rem);
+  line-height: 0.9;
+  color: #fff;
+}
+.st-role { margin-top: 0.75rem; font-size: 1.2rem; font-weight: 600; color: #a3e635; }
+.st-text { margin-top: 0.6rem; max-width: 26rem; line-height: 1.7; color: #c4c7be; }
+
+/* pinned version: the page scrolls, the 3D stack opens layer by layer */
+.st-tour.is-3d { height: 420vh; padding: 0; }
+
+.is-3d .st-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 1.5rem 2.5rem;
+}
+
+.is-3d .st-list { display: grid; margin-top: 0.75rem; }
+.is-3d .st-item { grid-area: 1 / 1; }
+
+@media (min-width: 1024px) {
+  .is-3d .st-pin { justify-content: center; padding: 5rem 3rem 0; }
+  .is-3d .st-list { margin-top: 1.5rem; max-width: 34rem; }
+}
+
+@media (max-width: 1023px) {
+  .is-3d .st-pin { background: linear-gradient(0deg, #020202 26%, rgba(2, 2, 2, 0.85) 34%, transparent 46%); }
+  .is-3d .st-text { padding-right: 4.5rem; }
+}
+
+/* flat version: one compact row instead of a pinned scene */
+@media (min-width: 768px) {
+  .st-tour:not(.is-3d) .st-pin { max-width: 96rem; margin: 0 auto; }
+  .st-tour:not(.is-3d) .st-list { grid-template-columns: repeat(4, 1fr); }
+  .st-tour:not(.is-3d) .st-name { font-size: clamp(2.6rem, 4vw, 4rem); }
+}

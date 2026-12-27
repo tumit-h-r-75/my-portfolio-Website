@@ -1,6 +1,7 @@
 import React from 'react';
 import Banner from '../components/Banner';
 import About from './About';
+import StackTour from '../components/StackTour/StackTour';
 import SkillBar from '../components/SkillBar';
 import Education from '../components/Education';
 import TechJourney from '../components/TechJourney/TechJourney';
@@ -17,6 +18,7 @@ const Home = () => {
             <section>
                 <About></About>
             </section>
+            <StackTour />
             <section>
                 <SkillBar></SkillBar>
             </section>
