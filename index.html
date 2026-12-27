@@ -9,6 +9,9 @@
   <!-- black from the first paint, before the CSS and JS arrive -->
   <style>html, body { background: #070a04; }</style>
 
+  <!-- the portrait is the first thing on screen: entry animation, then hero -->
+  <link rel="preload" as="image" href="/src/assets/myImg.webp" fetchpriority="high" />
+
   <!-- Fonts: preconnect + direct link (no render-blocking CSS @import chain) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,6 +1,6 @@
-/* Entry animation — cube, glowing seam, two swinging doors */
+/* Entry animation — portrait card, glowing seam, two swinging doors */
 .pl {
-  --s: clamp(92px, 13vw, 150px);
+  --w: min(52vw, 38vh, 330px);
   position: fixed;
   inset: 0;
   z-index: 250;
@@ -21,7 +21,7 @@
     linear-gradient(90deg, rgba(163, 230, 53, 0.07) 1px, transparent 1px) 0 0 / 64px 64px,
     #070a04;
   backface-visibility: hidden;
-  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+  transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1);
 }
 .pl-door--left { left: 0; justify-content: flex-end; transform-origin: 0 50%; border-right: 2px solid #4d7c0f; }
 .pl-door--right { right: 0; justify-content: flex-start; transform-origin: 100% 50%; border-left: 2px solid #4d7c0f; }
@@ -30,9 +30,9 @@
 
 /* the name is written across both doors, so it splits when they open */
 .pl-door span {
-  margin-top: 34vh;
+  margin-top: 56vh;
   padding: 0 0.16em;
-  font-size: clamp(2.6rem, 11.5vw, 8.5rem);
+  font-size: clamp(2.6rem, min(11.5vw, 15vh), 7.5rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -60,39 +60,58 @@
 @keyframes plSeam { from { transform: scaleY(0); } }
 .is-open .pl-seam { opacity: 0; }
 
-.pl-cube-spot { position: absolute; left: 50%; top: 40%; transform-style: preserve-3d; }
-.pl-cube {
-  transform-style: preserve-3d;
-  transform: rotateX(-24deg) rotateY(395deg);
-  animation: plCube calc(var(--load) + 100ms) cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-@keyframes plCube { from { transform: translateY(-70vh) rotateX(-200deg) rotateY(0deg); } }
-.pl-cube b {
+.pl-spot { position: absolute; left: 50%; top: 40%; transform-style: preserve-3d; }
+.pl-card {
   position: absolute;
-  width: var(--s);
-  height: var(--s);
-  margin: calc(var(--s) / -2);
+  width: var(--w);
+  height: calc(var(--w) * 1.22);
+  margin: calc(var(--w) * -0.61) 0 0 calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-16deg);
+  animation: plCard var(--load) cubic-bezier(0.16, 0.9, 0.3, 1) both;
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.8, 0.5), opacity 0.25s linear 0.4s;
+}
+@keyframes plCard { from { opacity: 0; transform: translateZ(-900px) rotateX(30deg) rotateY(-200deg); } 25% { opacity: 1; } }
+.pl-face,
+.pl-edge { position: absolute; inset: 14% 0 0; border-radius: 26px; background: #4d7c0f; }
+.pl-edge:nth-child(1) { transform: translateZ(-28px); }
+.pl-edge:nth-child(2) { transform: translateZ(-21px); }
+.pl-edge:nth-child(3) { transform: translateZ(-14px); }
+.pl-edge:nth-child(4) { transform: translateZ(-7px); }
+.pl-face { background: repeating-linear-gradient(135deg, #a3e635 0 26px, #98da2c 26px 52px); }
+/* taller than the card, so the head comes out of the frame */
+.pl-card img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  border-radius: 0 0 26px 26px;
+  transform: translateX(-50%) translateZ(26px);
+}
+.pl-card b {
+  position: absolute;
   display: grid;
   place-items: center;
-  font-size: calc(var(--s) * 0.56);
-  background: #171d11;
-  border: 2px solid rgba(163, 230, 53, 0.6);
-  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)) translateZ(calc(var(--s) / 2));
-  transition: transform 0.7s cubic-bezier(0.3, 0, 0.6, 1), opacity 0.35s linear 0.25s;
+  width: calc(var(--w) * 0.22);
+  height: calc(var(--w) * 0.22);
+  border-radius: 24%;
+  font-size: calc(var(--w) * 0.125);
+  background: #161c10;
+  box-shadow: 1px 2px 0 #39462a, 2px 4px 0 #39462a, 3px 6px 0 #39462a;
+  transform: translateZ(70px);
 }
-.pl-cube b:nth-child(2) { --y: 90deg; }
-.pl-cube b:nth-child(3) { --y: 180deg; }
-.pl-cube b:nth-child(4) { --y: 270deg; }
-.pl-cube b:nth-child(5) { --x: 90deg; background: #a3e635; }
-.pl-cube b:nth-child(6) { --x: -90deg; background: #4d7c0f; }
-.is-open .pl-cube b {
-  opacity: 0;
-  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)) translateZ(calc(var(--s) * 4));
-}
+.pl-card b:nth-of-type(1) { left: -13%; top: 26%; }
+.pl-card b:nth-of-type(2) { right: -12%; top: 20%; }
+.pl-card b:nth-of-type(3) { left: -10%; bottom: 12%; }
+.pl-card b:nth-of-type(4) { right: -13%; bottom: 18%; }
+/* the card flies past the camera while the doors open */
+.is-open .pl-card { opacity: 0; transform: translateZ(620px) rotateX(0deg) rotateY(14deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .pl *, .pl { animation: none !important; }
-  .pl-door, .pl-cube b { transition: none; }
+  .pl-door, .pl-card { transition: none; }
   .pl { transition: opacity 0.2s linear; }
   .pl.is-open { opacity: 0; }
   .pl.is-open .pl-door { transform: none; }
