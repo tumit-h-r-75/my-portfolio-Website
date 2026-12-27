@@ -20,6 +20,9 @@ import { DecryptSplitHeading } from "./DecryptSplitHeading";
 import SectionHeading from "./SectionHeading";
 import BorderGlow from "./BorderGlow/BorderGlow";
 import { glowTheme } from "./BorderGlow/glowTheme";
+import SkillRing from "./SkillRing/SkillRing";
+import DepthReveal from "./Stage3D/DepthReveal";
+import { can3D } from "../lib/perf";
 import { publicApi } from "../lib/publicApi";
 import { getTechIcon } from "../lib/techIcons";
 
@@ -136,10 +139,11 @@ const SkillBar = () => {
           {categories.map((cat, i) => (
             <motion.div
               key={cat.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 50, rotateY: (1 - i) * 35 }}
+              whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: i * 0.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 1000 }}
             >
               <BorderGlow {...glowTheme} backgroundColor="#0a0a0a" borderRadius={24} className="h-full">
                 <MagicBentoPanel className="h-full p-6">
@@ -165,8 +169,9 @@ const SkillBar = () => {
           ))}
         </div>
 
+        <DepthReveal>
         <BorderGlow {...glowTheme} backgroundColor="#0a0a0a" borderRadius={32}>
-          <MagicBentoPanel className="relative p-5 md:p-6 overflow-hidden">
+          <MagicBentoPanel enableTilt={!can3D} className="relative p-5 md:p-6 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-lime-400/5 via-transparent to-cyan-400/5" />
             <div className="relative z-10 mb-5 flex items-center justify-between">
               <h3 className="text-lg md:text-xl font-black uppercase tracking-[0.2em] text-white">
@@ -175,6 +180,10 @@ const SkillBar = () => {
             </div>
 
             <div ref={marqueeRef} className="relative z-10 space-y-4">
+              {can3D ? (<>
+              <SkillRing skills={marqueeSkills} playing={marqueeInView} />
+              <SkillRing skills={[...marqueeSkills].reverse()} playing={marqueeInView} reverse />
+              </>) : (<>
               <Marquee play={marqueeInView} pauseOnHover speed={42} gradient={false}>
                 {marqueeSkills.map((skill, idx) => (
                   <div
@@ -208,9 +217,11 @@ const SkillBar = () => {
                   </div>
                 ))}
               </Marquee>
+              </>)}
             </div>
           </MagicBentoPanel>
         </BorderGlow>
+        </DepthReveal>
       </div>
     </section>
   );

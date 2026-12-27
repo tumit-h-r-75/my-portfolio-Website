@@ -21,10 +21,11 @@ const SectionHeading = ({ kicker, before = "", highlight = "", highlightClassNam
         </motion.div>
       )}
       <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 40, rotateX: -75 }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformPerspective: 700, transformOrigin: "50% 100%" }}
         className="text-4xl sm:text-5xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight"
       >
         <DecryptSplitHeading before={before} highlight={highlight} highlightClassName={highlightClassName} />

@@ -44,6 +44,8 @@ const ProjectStackCard = forwardRef(({ project, index, scrollY, timing, stacked 
     animated ? timing.scaleIn : [0, 1],
     animated ? timing.scaleIn.map((_, k) => 1 - k * SHRINK_PER_CARD) : [1, 1]
   );
+  // …and tip backwards, so the deck has real depth
+  const rotateX = useTransform(animated ? scrollY : zero, animated ? timing.dimIn : [0, 1], animated ? [0, -9] : [0, 0]);
   const dim = useTransform(animated ? scrollY : zero, animated ? timing.dimIn : [0, 1], animated ? [0, 0.45] : [0, 0]);
 
   const specs = [
@@ -65,7 +67,7 @@ const ProjectStackCard = forwardRef(({ project, index, scrollY, timing, stacked 
         stacked
           ? {
               top: `calc(var(--psc-top) + ${index} * var(--psc-step))`,
-              ...(animated ? { scale } : null),
+              ...(animated ? { scale, rotateX, transformPerspective: 1400 } : null),
             }
           : undefined
       }

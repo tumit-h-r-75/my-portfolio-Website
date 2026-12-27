@@ -17,10 +17,11 @@ const ProjectCard = ({ project }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 60, rotateX: 28 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      style={{ transformPerspective: 1100 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="h-full"
     >
       <div className="pc-card">

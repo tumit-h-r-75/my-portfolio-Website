@@ -10,6 +10,7 @@ import {
   FaChevronDown,
 } from "react-icons/fa";
 import SectionHeading from "../SectionHeading";
+import DepthReveal from "../Stage3D/DepthReveal";
 import "./TechJourney.css";
 
 const commits = [
@@ -107,6 +108,7 @@ const TechJourney = () => {
         />
 
         {/* plain terminal card (no cursor-following glow — calmer on the eyes) */}
+        <DepthReveal>
         <div className="tj-terminal">
           {/* Terminal title bar */}
           <div className="tj-bar">
@@ -224,6 +226,7 @@ const TechJourney = () => {
             })}
           </div>
         </div>
+        </DepthReveal>
       </div>
     </section>
   );

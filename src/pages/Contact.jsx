@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { NavigateContext } from "../context/NavigateContext";
+import DepthReveal from "../components/Stage3D/DepthReveal";
 import { publicApi } from "../lib/publicApi";
 
 // SweetAlert2 is only downloaded when someone actually submits the form
@@ -175,6 +176,7 @@ const Contact = () => {
 
         {/* ---------- right: form ---------- */}
         <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }} className="lg:col-span-7">
+          <DepthReveal>
           <form
             onSubmit={sendEmail}
             className="rounded-3xl border border-white/10 bg-zinc-950/70 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-8"
@@ -260,6 +262,7 @@ const Contact = () => {
               Your details stay private — no spam, ever.
             </p>
           </form>
+          </DepthReveal>
         </motion.div>
       </div>
     </section>
