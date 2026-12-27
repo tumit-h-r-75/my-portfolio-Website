@@ -294,3 +294,6 @@
   .hx-seat:nth-child(3) { --a: 180deg !important; }
   .hx-seat:nth-child(4) { --a: 270deg !important; }
 }
+
+/* solid block with a visible edge, shared by the inner pages */
+.slab { border-radius: 18px; background: #11160c; box-shadow: 0 8px 0 #2c3820, 0 0 0 1px rgba(163, 230, 53, 0.16); }

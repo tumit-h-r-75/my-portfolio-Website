@@ -18,6 +18,11 @@ import SiteLoader from "../components/SiteLoader/SiteLoader";
 import { publicApi } from "../lib/publicApi";
 import { getTechIcon, cleanTechName } from "../lib/techIcons";
 
+// The dashboard saves features split on commas, so a sentence with commas arrives in pieces.
+// Such a list reads better joined back together than as separate ticks.
+const isBrokenList = (features) =>
+  features.some((f) => /^[a-z]/.test(f) || f.length > 160 || f.split("(").length !== f.split(")").length);
+
 const ProjectDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -49,8 +54,8 @@ const ProjectDetails = () => {
       .then((data) => {
         if (mounted) setProjects(data);
       })
-      .catch((err) => {
-        if (mounted) setError(err.message);
+      .catch(() => {
+        if (mounted) setError("The projects could not be loaded. Check your connection and refresh the page.");
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -80,7 +85,7 @@ const ProjectDetails = () => {
     return (
       <section className="px-6 py-24 text-center">
         <h2 className="mb-4 text-3xl font-black text-white">
-          <DecryptLabel text="Project not found" parentClassName="text-white font-black" className="text-white" />
+          <DecryptLabel text={error ? "Could not load this project" : "Project not found"} parentClassName="text-white font-black" className="text-white" />
         </h2>
         <p className="mb-8 text-zinc-400">{error || "The project you are looking for does not exist."}</p>
         <Link
@@ -118,31 +123,27 @@ const ProjectDetails = () => {
         </span>
       </div>
 
+      <h1 className="relative mb-7 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">{project.name}</h1>
+
       {/* --- hero banner --- */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="relative mb-6 overflow-hidden rounded-[2rem] border border-white/15 bg-zinc-900/30 shadow-[0_0_60px_rgba(0,0,0,0.35)]"
+        initial={{ opacity: 0, y: 60, rotateX: 48 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformPerspective: 1200, transformOrigin: "50% 100%" }}
+        className="slab relative mb-9 overflow-hidden"
       >
         <img
           src={sizedImage(project.image, 1400)}
           alt={project.name}
-          className="h-[240px] w-full object-cover object-top md:h-[420px]"
+          className="aspect-[1.9] w-full object-cover object-top md:aspect-[2.4]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-          <h1 className="text-3xl font-black leading-tight text-white md:text-5xl">
-            <DecryptLabel text={project.name} parentClassName="text-white font-black" className="text-white" />
-            <span className="text-lime-400">.</span>
-          </h1>
-        </div>
       </motion.div>
 
       {/* --- main grid: content + sticky sidebar --- */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="space-y-6 lg:col-span-8">
-          <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-xl md:p-6">
+          <div className="slab p-5 md:p-6">
             <h2 className="mb-3 text-lg font-bold text-lime-300">
               <DecryptLabel text="Overview" parentClassName="text-lime-300 font-bold" className="text-lime-300" />
             </h2>
@@ -150,30 +151,34 @@ const ProjectDetails = () => {
           </div>
 
           {project.features?.length > 0 && (
-            <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-xl md:p-6">
+            <div className="slab p-5 md:p-6">
               <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-lime-300">
                 <FaLayerGroup /> <DecryptLabel text="Key Features" parentClassName="text-lime-300 font-bold" className="text-lime-300" />
               </h2>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {project.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-zinc-300">
-                    <FaCheckCircle className="mt-0.5 shrink-0 text-lime-400" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
+              {isBrokenList(project.features) ? (
+                <p className="leading-relaxed text-zinc-300">{project.features.join(", ")}</p>
+              ) : (
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {project.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-zinc-300">
+                      <FaCheckCircle className="mt-0.5 shrink-0 text-lime-400" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-xl">
+            <div className="slab p-5">
               <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-lime-300">
                 <FaBug /> <DecryptLabel text="Challenges Faced" parentClassName="text-lime-300 font-bold" className="text-lime-300" />
               </h2>
               <p className="leading-relaxed text-zinc-300">{project.challenges || "—"}</p>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-xl">
+            <div className="slab p-5">
               <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-lime-300">
                 <FaRocket /> <DecryptLabel text="Future Plans" parentClassName="text-lime-300 font-bold" className="text-lime-300" />
               </h2>
@@ -184,7 +189,7 @@ const ProjectDetails = () => {
 
         {/* --- sidebar --- */}
         <div className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
-          <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-xl">
+          <div className="slab p-5">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-lime-300">
               <FaTools /> <DecryptLabel text="Tech Stack" parentClassName="text-lime-300 font-bold" className="text-lime-300" />
             </h2>
@@ -205,13 +210,13 @@ const ProjectDetails = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-xl">
+          <div className="slab flex flex-col gap-4 p-5">
             {project.liveLink && (
               <a
                 href={project.liveLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-lime-400 px-5 py-3 text-sm font-black uppercase tracking-wide text-black transition hover:shadow-[0_0_28px_rgba(163,230,53,0.5)]"
+                className="btn-3d"
               >
                 <FaExternalLinkAlt /> Live Site
               </a>
@@ -221,7 +226,7 @@ const ProjectDetails = () => {
                 href={project.githubClient}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-zinc-900 px-5 py-3 text-sm font-black uppercase tracking-wide text-white transition hover:border-lime-400/50 hover:text-lime-300"
+                className="btn-3d btn-3d--dark"
               >
                 <FaGithub /> GitHub Repo
               </a>

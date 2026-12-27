@@ -46,8 +46,8 @@ const Projects = () => {
       .then((data) => {
         if (mounted) setProjects(data);
       })
-      .catch((err) => {
-        if (mounted) setError(err.message);
+      .catch(() => {
+        if (mounted) setError("The projects could not be loaded. Check your connection and refresh the page.");
       })
       .finally(() => {
         if (mounted) setLoading(false);

@@ -1,0 +1,37 @@
+.nf {
+  min-height: 82vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 4rem 1.25rem;
+  text-align: center;
+  color: #b4b8ac;
+}
+.nf-cubes { --s: clamp(76px, 17vw, 170px); display: flex; gap: calc(var(--s) * 0.42); margin-bottom: 4rem; perspective: 1100px; }
+.nf-cube {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-32deg);
+  animation: nfDrop 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) calc(1s + var(--i) * 130ms) both;
+}
+@keyframes nfDrop { from { transform: translateY(-90vh) rotateX(160deg) rotateY(120deg); } }
+.nf-cube b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--s) * 0.72);
+  line-height: 1;
+  color: #a3e635;
+  background: #171d11;
+  border: 2px solid rgba(163, 230, 53, 0.55);
+  transform: translateZ(calc(var(--s) / 2));
+}
+.nf-cube b:nth-child(2) { background: #0e120a; transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.nf-cube b:nth-child(3) { background: #a3e635; transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.nf h1 { font-size: clamp(1.7rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; color: #fff; }
+.nf > p { margin-top: 0.7rem; max-width: 30rem; line-height: 1.6; }
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .nf-cube { animation: none; } }
