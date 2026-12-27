@@ -11,20 +11,11 @@ import {
   FaCloudDownloadAlt,
 } from "react-icons/fa";
 import { SiTailwindcss, SiExpress, SiMongodb, SiTypescript, SiNextdotjs, SiAirtable } from "react-icons/si";
-import Marquee from "react-fast-marquee";
-import { motion, useInView } from "framer-motion";
 import { NavigateContext } from "../context/NavigateContext";
-import MagicBentoPanel from "./MagicBento/MagicBento";
-import DecryptLabel from "./DecryptLabel";
-import { DecryptSplitHeading } from "./DecryptSplitHeading";
-import SectionHeading from "./SectionHeading";
-import BorderGlow from "./BorderGlow/BorderGlow";
-import { glowTheme } from "./BorderGlow/glowTheme";
-import SkillRing from "./SkillRing/SkillRing";
-import DepthReveal from "./Stage3D/DepthReveal";
-import { can3D } from "../lib/perf";
 import { publicApi } from "../lib/publicApi";
 import { getTechIcon } from "../lib/techIcons";
+import { clamp01, dwell, useScene } from "../lib/useScene";
+import "./SkillBar.css";
 
 const frontendSkills = [
   { name: "React.js", icon: FaReact, color: "text-cyan-300" },
@@ -49,8 +40,6 @@ const cmsSkills = [
   { name: "Post Get API", icon: FaCloudDownloadAlt, color: "text-lime-300" },
   { name: "SQL", icon: FaDatabase, color: "text-indigo-300" },
 ];
-
-const allSkills = [...frontendSkills, ...backendSkills, ...cmsSkills];
 
 const formatCategory = (category = "") => {
   const normalized = category.toLowerCase().trim();
@@ -82,9 +71,9 @@ const normalizeSkill = (skill) => {
 
 const SkillBar = () => {
   const { skillRef } = useContext(NavigateContext);
-  const marqueeRef = useRef(null);
-  // Marquees only animate while visible on screen
-  const marqueeInView = useInView(marqueeRef, { margin: "150px 0px" });
+  const sectionRef = useRef(null);
+  const ringRef = useRef(null);
+  const wordsRef = useRef(null);
   const [dbSkills, setDbSkills] = useState([]);
   const [loadedFromDb, setLoadedFromDb] = useState(false);
 
@@ -124,104 +113,58 @@ const SkillBar = () => {
       .filter((category) => category.skills.length > 0);
   }, [dbSkills, loadedFromDb]);
 
-  const marqueeSkills = loadedFromDb ? dbSkills : allSkills;
+  const count = categories.length;
+  const step = 360 / Math.max(count, 3);
+
+  // scrolling turns the ring one card at a time; the headline slides behind it
+  useScene(sectionRef, (rect, vh) => {
+    const p = clamp01(-rect.top / Math.max(rect.height - vh, 1));
+    const enter = clamp01(1 - rect.top / vh);
+    ringRef.current.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(${((1 - enter) * -30).toFixed(2)}deg) rotateY(${(-dwell(p, count) * step + (1 - enter) * 90).toFixed(2)}deg)`;
+    wordsRef.current.style.transform = `translate3d(${(12 - p * 62).toFixed(2)}%, 0, 0)`;
+  });
 
   return (
-    <section id="skills" ref={skillRef} className="relative overflow-hidden bg-transparent px-6 py-20 md:py-28 md:px-12">
-      <div className="glow-blob left-1/2 top-0 h-[30rem] w-[44rem] max-w-full -translate-x-1/2" />
-      <div className="max-w-[96rem] mx-auto relative z-10">
-        <SectionHeading kicker="What I Do" before="Tech " highlight="Skills" align="center" />
-        <p className="mx-auto -mt-8 mb-10 max-w-2xl text-center text-sm md:text-base text-zinc-400">
-          Modern frontend, backend, and CMS workflow focused on performance and clean architecture.
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
-          {categories.map((cat, i) => (
-            <motion.div
-              key={cat.title}
-              initial={{ opacity: 0, y: 50, rotateY: (1 - i) * 35 }}
-              whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              style={{ transformPerspective: 1000 }}
-            >
-              <BorderGlow {...glowTheme} backgroundColor="#0a0a0a" borderRadius={24} className="h-full">
-                <MagicBentoPanel className="h-full p-6">
-                  <h3 className="mb-4 text-xl font-black text-white">
-                    <DecryptLabel text={cat.title} parentClassName="text-white font-black" className="text-white" />
-                  </h3>
-                  <div className="flex flex-wrap gap-2.5">
+    <section
+      id="skills"
+      ref={(el) => {
+        sectionRef.current = el;
+        skillRef.current = el;
+      }}
+      className="sk"
+      style={{ "--n": count, "--k": 0.5 / Math.tan(Math.PI / Math.max(count, 3)) }}
+    >
+      <div className="sk-pin">
+        <h2 ref={wordsRef} className="sk-words">
+          Tech <span>skills</span>
+          <i aria-hidden="true"> Tech <span>skills</span></i>
+        </h2>
+        <div className="sk-stage">
+          <ul ref={ringRef} className="sk-ring">
+            {categories.map((cat, i) => (
+              <li key={cat.title} className="sk-card" style={{ "--a": `${i * step}deg` }}>
+                <div className={`sk-front${cat.skills.length > 6 ? " is-many" : ""}`}>
+                  <h3>{cat.title}</h3>
+                  <ul>
                     {cat.skills.map((skill) => (
-                      <span key={skill.name} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-200">
+                      <li key={skill.name}>
                         {skill.imageUrl ? (
-                          <img src={skill.imageUrl} alt={skill.name} loading="lazy" decoding="async" className="h-4 w-4 rounded object-contain" />
+                          <img src={skill.imageUrl} alt="" loading="lazy" decoding="async" />
                         ) : (
                           <skill.icon className={skill.color} style={skill.style} />
                         )}
-                        {skill.name}
-                        {skill.level ? <span className="text-zinc-500">{skill.level}%</span> : null}
-                      </span>
+                        <span>{skill.name}</span>
+                        {skill.level ? <b>{skill.level}%</b> : null}
+                      </li>
                     ))}
-                  </div>
-                </MagicBentoPanel>
-              </BorderGlow>
-            </motion.div>
-          ))}
+                  </ul>
+                </div>
+                <div className="sk-back" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <DepthReveal>
-        <BorderGlow {...glowTheme} backgroundColor="#0a0a0a" borderRadius={32}>
-          <MagicBentoPanel enableTilt={!can3D} className="relative p-5 md:p-6 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-lime-400/5 via-transparent to-cyan-400/5" />
-            <div className="relative z-10 mb-5 flex items-center justify-between">
-              <h3 className="text-lg md:text-xl font-black uppercase tracking-[0.2em] text-white">
-                <DecryptSplitHeading before="Skill " highlight="Marquee" />
-              </h3>
-            </div>
-
-            <div ref={marqueeRef} className="relative z-10 space-y-4">
-              {can3D ? (<>
-              <SkillRing skills={marqueeSkills} playing={marqueeInView} />
-              <SkillRing skills={[...marqueeSkills].reverse()} playing={marqueeInView} reverse />
-              </>) : (<>
-              <Marquee play={marqueeInView} pauseOnHover speed={42} gradient={false}>
-                {marqueeSkills.map((skill, idx) => (
-                  <div
-                    key={`${skill.name}-top-${idx}`}
-                    className="group mx-2.5 flex min-w-[180px] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-all duration-300 hover:border-lime-400/50 hover:bg-lime-400/10"
-                  >
-                    <div className="rounded-xl bg-black/40 p-2">
-                      {skill.imageUrl ? (
-                        <img src={skill.imageUrl} alt={skill.name} loading="lazy" decoding="async" className="h-5 w-5 rounded object-contain" />
-                      ) : (
-                        <skill.icon className={`text-xl ${skill.color}`} style={skill.style} />
-                      )}
-                    </div>
-                    <p className="text-sm font-semibold text-zinc-200">{skill.name}</p>
-                  </div>
-                ))}
-              </Marquee>
-
-              <Marquee play={marqueeInView} pauseOnHover speed={34} gradient={false} direction="right">
-                {[...marqueeSkills].reverse().map((skill, idx) => (
-                  <div
-                    key={`${skill.name}-bottom-${idx}`}
-                    className="group mx-2.5 flex min-w-[180px] items-center gap-3 rounded-2xl border border-white/10 bg-black/35 px-4 py-3 transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-400/10"
-                  >
-                    {skill.imageUrl ? (
-                      <img src={skill.imageUrl} alt={skill.name} loading="lazy" decoding="async" className="h-4 w-4 rounded object-contain" />
-                    ) : (
-                      <skill.icon className={`text-lg ${skill.color}`} style={skill.style} />
-                    )}
-                    <p className="text-sm font-semibold text-zinc-200">{skill.name}</p>
-                  </div>
-                ))}
-              </Marquee>
-              </>)}
-            </div>
-          </MagicBentoPanel>
-        </BorderGlow>
-        </DepthReveal>
+        <p className="sk-note">Modern frontend, backend, and CMS workflow focused on performance and clean architecture.</p>
       </div>
     </section>
   );

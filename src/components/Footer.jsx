@@ -6,6 +6,7 @@ import { useContext } from "react";
 import { motion } from "framer-motion";
 import { NavigateContext } from "../context/NavigateContext";
 import DecryptLabel from "./DecryptLabel";
+import "./Footer.css";
 
 const Footer = () => {
   const { scrollToSection, homeRef, aboutRef, skillRef, contactRef } = useContext(NavigateContext);
@@ -170,6 +171,9 @@ const Footer = () => {
         </div>
 
       </div>
+
+      {/* name lying on the floor, seen in perspective */}
+      <div className="ft-floor" aria-hidden="true"><p>Tumit Hasan</p></div>
 
       <div className="max-w-[96rem] mx-auto px-6 lg:px-12 relative z-10">
         <div className="footer-bottom pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">

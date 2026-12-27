@@ -1,8 +1,9 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaThLarge } from "react-icons/fa";
-import ProjectStack from "./ProjectStack/ProjectStack";
+import CoverFlow from "./CoverFlow/CoverFlow";
+import "./ProjectStack/ProjectStack.css";
 import SiteLoader from "./SiteLoader/SiteLoader";
 import { NavigateContext } from "../context/NavigateContext";
 import { publicApi } from "../lib/publicApi";
@@ -35,7 +36,7 @@ const ProjectsSection = () => {
     };
   }, []);
 
-  const previewProjects = projects.slice(0, HOME_PREVIEW_COUNT);
+  const previewProjects = useMemo(() => projects.slice(0, HOME_PREVIEW_COUNT), [projects]);
   const remaining = Math.max(projects.length - HOME_PREVIEW_COUNT, 0);
 
   return (
@@ -60,7 +61,7 @@ const ProjectsSection = () => {
           </h2>
         </div>
         <p className="psc-head-copy">
-          Scroll through the case files — each project is shipped with clean architecture, fast
+          Swipe through the case files — each project is shipped with clean architecture, fast
           performance and real features people actually use.
         </p>
       </motion.div>
@@ -70,7 +71,7 @@ const ProjectsSection = () => {
       {!loading && !error && previewProjects.length === 0 && (
         <p className="text-center text-zinc-400">No projects found in database.</p>
       )}
-      {!loading && !error && previewProjects.length > 0 && <ProjectStack projects={previewProjects} />}
+      {!loading && !error && previewProjects.length > 0 && <CoverFlow projects={previewProjects} />}
 
       {/* View all */}
       <div className="mt-14 flex flex-col items-center gap-3">

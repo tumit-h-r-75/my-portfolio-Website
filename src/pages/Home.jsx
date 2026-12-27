@@ -1,7 +1,7 @@
 import React from 'react';
+import Zone from '../components/Zone';
 import Banner from '../components/Banner';
 import About from './About';
-import StackTour from '../components/StackTour/StackTour';
 import SkillBar from '../components/SkillBar';
 import Education from '../components/Education';
 import TechJourney from '../components/TechJourney/TechJourney';
@@ -12,31 +12,30 @@ import Contact from './Contact';
 const Home = () => {
     return (
         <div>
-            <section>
+            <Zone>
                 <Banner></Banner>
-            </section>
-            <section>
+            </Zone>
+            <Zone>
                 <About></About>
-            </section>
-            <StackTour />
-            <section>
+            </Zone>
+            <Zone>
                 <SkillBar></SkillBar>
-            </section>
-            <section>
+            </Zone>
+            <Zone>
                 <Education></Education>
-            </section>
-            <section>
+            </Zone>
+            <Zone>
                 <TechJourney></TechJourney>
-            </section>
-            <section id="process" className="px-4 sm:px-6 md:px-10 max-w-[96rem] mx-auto">
+            </Zone>
+            <Zone id="process" className="px-4 sm:px-6 md:px-10 max-w-[96rem] mx-auto">
                 <Workflow></Workflow>
-            </section>
-            <section>
+            </Zone>
+            <Zone>
                 <ProjectsSection></ProjectsSection>
-            </section>
-            <section>
+            </Zone>
+            <Zone>
                 <Contact></Contact>
-            </section>
+            </Zone>
         </div>
     );
 };

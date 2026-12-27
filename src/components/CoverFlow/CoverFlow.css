@@ -1,0 +1,66 @@
+.cf { --w: min(80vw, 600px); margin: 0 -1rem; }
+.cf-rail {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 1.5rem calc(50% - var(--w) / 2) 2rem;
+}
+.cf-rail::-webkit-scrollbar { display: none; }
+.cf-rail > li { position: relative; flex: 0 0 var(--w); scroll-snap-align: center; }
+.cf-card {
+  --shade: 0;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #171d11;
+  border: 1px solid rgba(163, 230, 53, 0.3);
+  border-bottom: 9px solid #4d7c0f;
+  will-change: transform;
+}
+.cf-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #020202;
+  opacity: var(--shade);
+  pointer-events: none;
+}
+.cf-shot { display: block; aspect-ratio: 16 / 9; background: #0a0d07; }
+.cf-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cf-body { flex: 1; display: flex; flex-direction: column; padding: 1.3rem 1.3rem 1.6rem; }
+.cf-body h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: #fff; }
+.cf-cat { margin-top: 0.3rem; font-weight: 600; color: #a3e635; }
+.cf-desc {
+  margin-top: 0.8rem;
+  line-height: 1.6;
+  color: #b4b8ac;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cf-tags { margin: 0.7rem 0 1.2rem; font-size: 0.88rem; color: #8d9383; }
+.cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 0.7rem; margin-top: auto; }
+.cf-actions .btn-3d { padding: 0.7rem 1.05rem; font-size: 0.88rem; }
+.cf-code { padding: 0.6rem; font-size: 0.88rem; font-weight: 600; color: #dfe5d3; text-decoration: underline; text-underline-offset: 4px; }
+.cf-nav { display: flex; align-items: center; justify-content: center; gap: 1.3rem; }
+.cf-dots { display: flex; gap: 0.5rem; }
+.cf-dots i { width: 9px; height: 9px; border-radius: 50%; background: #3a4530; }
+.cf-dots i.is-on { background: #a3e635; }
+.cf-nav button {
+  width: 52px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #14210a;
+  background: #a3e635;
+  box-shadow: 0 5px 0 #4d7c0f;
+}
+.cf-nav button:disabled { color: #6d7462; background: #222b18; box-shadow: 0 5px 0 #10140b; }

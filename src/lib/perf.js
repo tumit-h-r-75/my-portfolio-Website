@@ -29,22 +29,3 @@ export const applyPerfClasses = () => {
   root.classList.toggle("perf-lite", isLiteMode);
   root.classList.toggle("perf-low", isLowEnd);
 };
-
-// Only checks that the API exists: a throwaway context here cost ~0.5s at startup.
-// If the real scene then fails to start, Stage3D calls disable3D() and the flat site loads.
-const NO_3D_KEY = "no-3d";
-const hasWebGL = () => {
-  try {
-    return "WebGL2RenderingContext" in window && !sessionStorage.getItem(NO_3D_KEY);
-  } catch {
-    return false;
-  }
-};
-
-export const disable3D = () => {
-  sessionStorage.setItem(NO_3D_KEY, "1");
-  window.location.reload();
-};
-
-// WebGL scene: phones included, weak hardware / reduced motion keep the flat version.
-export const can3D = !isLowEnd && hasWebGL();

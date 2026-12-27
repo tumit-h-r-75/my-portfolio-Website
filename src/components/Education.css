@@ -1,0 +1,75 @@
+/* Education — a book that opens as you scroll */
+.bk-stage { perspective: 1900px; max-width: 72rem; margin: 0 auto; }
+.bk {
+  --fold: 8deg;
+  display: grid;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg);
+}
+.bk-page {
+  padding: 1.6rem 1.4rem;
+  color: #33402a;
+  background: #eef2e2;
+}
+/* phones: hinge across the middle, like a notepad */
+.bk-page--left {
+  border-radius: 14px 14px 0 0;
+  transform: rotateX(calc(var(--fold) * -1));
+  transform-origin: 50% 100%;
+  box-shadow: 0 -3px 0 #c9d0b6, 0 -6px 0 #e1e7d0, 0 -9px 0 #4d7c0f;
+  background: linear-gradient(0deg, #c5cdb0, #eef2e2 60px);
+}
+.bk-page--right {
+  border-radius: 0 0 14px 14px;
+  transform: rotateX(var(--fold));
+  transform-origin: 50% 0;
+  box-shadow: 0 3px 0 #c9d0b6, 0 6px 0 #e1e7d0, 0 9px 0 #c9d0b6, 0 14px 0 #4d7c0f;
+  background: linear-gradient(180deg, #c5cdb0, #eef2e2 60px);
+}
+@media (min-width: 900px) {
+  .bk { grid-template-columns: 1fr 1fr; }
+  .bk-page { padding: 3rem; }
+  .bk-page--left {
+    border-radius: 16px 0 0 16px;
+    transform: rotateY(var(--fold));
+    transform-origin: 100% 50%;
+    box-shadow: -3px 2px 0 #c9d0b6, -6px 4px 0 #e1e7d0, -9px 6px 0 #c9d0b6, -14px 9px 0 #4d7c0f;
+    background: linear-gradient(270deg, #bfc8a9, #eef2e2 90px);
+  }
+  .bk-page--right {
+    border-radius: 0 16px 16px 0;
+    transform: rotateY(calc(var(--fold) * -1));
+    transform-origin: 0 50%;
+    box-shadow: 3px 2px 0 #c9d0b6, 6px 4px 0 #e1e7d0, 9px 6px 0 #c9d0b6, 14px 9px 0 #4d7c0f;
+    background: linear-gradient(90deg, #bfc8a9, #eef2e2 90px);
+  }
+}
+.bk-years { font-weight: 700; color: #3f6212; }
+.bk h3 {
+  margin: 0.5rem 0 1.2rem;
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #14210a;
+}
+.bk article p + p { margin-top: 0.9rem; }
+.bk article p:not(.bk-years) { line-height: 1.7; }
+.bk dl { display: grid; gap: 1rem; }
+.bk dl div { display: grid; grid-template-columns: 44px 1fr; column-gap: 0.9rem; }
+.bk dl span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 10px;
+  color: #a3e635;
+  background: #1f2a13;
+  box-shadow: 0 4px 0 #a9b394;
+}
+.bk dt { font-size: 0.8rem; color: #5b6850; }
+.bk dd { font-weight: 600; line-height: 1.3; color: #14210a; }
+.bk h4 { margin: 1.8rem 0 0.8rem; font-weight: 700; color: #14210a; }
+.bk ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.bk li { padding: 0.3rem 0.7rem; border-radius: 7px; font-size: 0.86rem; font-weight: 500; background: #d8dfc6; }
+.bk-status { margin-top: 1.5rem; font-weight: 600; color: #3f6212; }

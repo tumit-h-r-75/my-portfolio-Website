@@ -1,4 +1,4 @@
-import { useContext, useRef, useState, useEffect } from "react";
+import { useContext, useRef } from "react";
 import {
   FaUser,
   FaGlobeAmericas,
@@ -13,10 +13,10 @@ import {
   FaLayerGroup,
 } from "react-icons/fa";
 import { SiMongodb, SiExpress, SiTailwindcss, SiNextdotjs } from "react-icons/si";
-import { motion, useInView } from "framer-motion";
 import { NavigateContext } from "../context/NavigateContext";
 import aboutImg from "../assets/myImg.webp";
 import SectionHeading from "../components/SectionHeading";
+import { useScene, useSeen } from "../lib/useScene";
 import "./About.css";
 
 const floatingTech = [
@@ -38,33 +38,25 @@ const techBar = [
   { icon: <FaJs className="text-yellow-400" />, label: "JavaScript" },
 ];
 
-const CountUp = ({ end, suffix = "+" }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    let raf;
-    const start = performance.now();
-    const dur = 1200;
-    const tick = (t) => {
-      const p = Math.min((t - start) / dur, 1);
-      setN(Math.round(end * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, end]);
-  return (
-    <span ref={ref}>
-      {String(n).padStart(2, "0")}
-      {suffix}
-    </span>
-  );
-};
+const stats = [
+  { icon: <FaCode />, value: "1+", label: "Years experience" },
+  { icon: <FaLayerGroup />, value: "MERN", label: "Stack" },
+  { icon: <FaUser />, value: "Frontend", label: "Focus" },
+  { icon: <FaMapMarkerAlt />, value: "Bangladesh", label: "From" },
+];
 
 const About = () => {
   const { aboutRef } = useContext(NavigateContext);
+  const stageRef = useRef(null);
+  const cardRef = useRef(null);
+  const detailRef = useRef(null);
+  const seen = useSeen(detailRef, 0.1);
+
+  // the portrait turns as it travels up the screen
+  useScene(stageRef, (rect, vh) => {
+    const p = (vh / 2 - (rect.top + rect.height / 2)) / vh; // 0 in the middle of the screen
+    cardRef.current.style.transform = `rotateX(${(p * -14).toFixed(2)}deg) rotateY(${(-16 + p * 62).toFixed(2)}deg)`;
+  });
 
   const personalInfo = [
     { icon: <FaUser />, label: "Name", value: "Tumit Hasan", link: null },
@@ -84,53 +76,26 @@ const About = () => {
       <SectionHeading kicker="Who I Am" before="ABOUT " highlight="ME" align="center" />
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-        {/* ---------- LEFT ---------- */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-5"
-        >
-          <div className="about-photo-wrap">
-            <div className="about-rings">
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <div className="about-frame">
-              <div className="about-frame-inner">
-                <img src={aboutImg} alt="Tumit Hasan" />
-              </div>
-            </div>
-
-            {floatingTech.map((t) => (
-              <div key={t.label} className={`about-hex ${t.cls}`}>
-                <div className="about-hex-inner">
-                  {t.icon}
-                  <span>{t.label}</span>
-                </div>
-              </div>
+        <div ref={stageRef} className="ab-stage lg:col-span-5">
+          <div ref={cardRef} className="ab-card">
+            <i className="ab-plate" />
+            <i className="ab-plate" />
+            <i className="ab-plate" />
+            <div className="ab-plate ab-plate--face" />
+            {/* cut-out portrait stands out of its frame */}
+            <img src={aboutImg} alt="Tumit Hasan" width="592" height="742" loading="lazy" decoding="async" />
+            {floatingTech.map((t, i) => (
+              <span key={t.label} className={`ab-badge ab-badge--${i + 1}`}>
+                {t.icon} {t.label}
+              </span>
             ))}
+            <p className="ab-tag">
+              Open to work <span>Let&apos;s build something amazing together!</span>
+            </p>
           </div>
+        </div>
 
-          <div className="about-freelance">
-            <div className="about-freelance-title">
-              <span className="dot" /> Open to Work
-            </div>
-            <p className="about-freelance-sub">Let&apos;s build something amazing together!</p>
-          </div>
-        </motion.div>
-
-        {/* ---------- RIGHT ---------- */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-7"
-        >
+        <div ref={detailRef} className={`ab-detail lg:col-span-7${seen ? " is-in" : ""}`}>
           {/* bio */}
           <div className="about-bio">
             <h3 className="about-bio-title">
@@ -151,33 +116,23 @@ const About = () => {
             </div>
           </div>
 
-          {/* stats */}
-          <div className="about-stats">
-            <div className="about-stat">
-              <div className="about-stat-ring"><FaCode /></div>
-              <div className="about-stat-num"><CountUp end={1} /></div>
-              <div className="about-stat-label">Years Experience</div>
-            </div>
-            <div className="about-stat">
-              <div className="about-stat-ring"><FaLayerGroup /></div>
-              <div className="about-stat-num about-stat-text">MERN</div>
-              <div className="about-stat-label">Stack</div>
-            </div>
-            <div className="about-stat">
-              <div className="about-stat-ring"><FaUser /></div>
-              <div className="about-stat-num about-stat-text">Frontend</div>
-              <div className="about-stat-label">Focus</div>
-            </div>
-            <div className="about-stat">
-              <div className="about-stat-ring"><FaMapMarkerAlt /></div>
-              <div className="about-stat-num about-stat-text">Bangladesh</div>
-              <div className="about-stat-label">From</div>
-            </div>
-          </div>
+          {/* each block rolls from its icon side to its value side */}
+          <ul className="ab-stats">
+            {stats.map((s, i) => (
+              <li key={s.label} className="ab-roll" style={{ transitionDelay: `${200 + i * 130}ms` }}>
+                <div className="ab-side ab-side--front">
+                  <b>{s.value}</b>
+                  {s.label}
+                </div>
+                <div className="ab-side ab-side--icon" aria-hidden="true">{s.icon}</div>
+              </li>
+            ))}
+          </ul>
 
           {/* info tiles */}
           <div className="about-info">
-            {personalInfo.map((info) => {
+            {personalInfo.map((info, i) => {
+              const style = { transitionDelay: `${350 + i * 80}ms` };
               const inner = (
                 <>
                   <span className="about-info-icon">{info.icon}</span>
@@ -194,34 +149,31 @@ const About = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="about-info-tile"
+                  style={style}
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={info.label} className="about-info-tile">
+                <div key={info.label} className="about-info-tile" style={style}>
                   {inner}
                 </div>
               );
             })}
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* ---------- tech bar ---------- */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6 }}
-        className="about-tech"
-      >
-        <span className="about-tech-label">Technologies I Work With</span>
-        {techBar.map((t) => (
-          <span key={t.label} className="about-tech-item">
-            {t.icon} {t.label}
-          </span>
-        ))}
-      </motion.div>
+      {/* ---------- keyboard ---------- */}
+      <div className="ab-keys">
+        <p>Technologies I work with</p>
+        <ul>
+          {techBar.map((t) => (
+            <li key={t.label}>
+              {t.icon} {t.label}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

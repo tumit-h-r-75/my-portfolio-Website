@@ -1,0 +1,13 @@
+.ft-floor { perspective: 420px; height: clamp(90px, 15vw, 210px); margin-bottom: 1rem; overflow: hidden; }
+.ft-floor p {
+  text-align: center;
+  font-size: clamp(2.8rem, 10.6vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: #a3e635;
+  text-shadow: 0 2px 0 #6fa31c, 0 4px 0 #5a8715, 0 6px 0 #456b0e, 0 8px 0 #304f08;
+  transform: rotateX(42deg);
+  transform-origin: 50% 0;
+}

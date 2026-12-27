@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import {
   FaEnvelope,
   FaFacebook,
@@ -11,8 +11,9 @@ import {
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { NavigateContext } from "../context/NavigateContext";
-import DepthReveal from "../components/Stage3D/DepthReveal";
+import { clamp01, smooth, useScene } from "../lib/useScene";
 import { publicApi } from "../lib/publicApi";
+import "./Contact.css";
 
 // SweetAlert2 is only downloaded when someone actually submits the form
 const loadSwal = () => import("sweetalert2").then((m) => m.default);
@@ -43,6 +44,17 @@ const fadeUp = {
 const Contact = () => {
   const { contactRef } = useContext(NavigateContext);
   const [sending, setSending] = useState(false);
+  const envelopeRef = useRef(null);
+  const flapRef = useRef(null);
+  const letterRef = useRef(null);
+
+  // flap opens first, then the letter slides out; it ends completely flat so typing feels normal
+  useScene(envelopeRef, (rect, vh) => {
+    const p = clamp01((vh * 0.9 - rect.top) / (vh * 0.6));
+    const out = smooth((p - 0.25) / 0.75);
+    flapRef.current.style.transform = `rotateX(${(-180 + smooth(p / 0.45) * 180).toFixed(1)}deg)`;
+    letterRef.current.style.transform = out === 1 ? "none" : `translate3d(0, ${((1 - out) * 72).toFixed(2)}%, 0) rotateX(${((1 - out) * -16).toFixed(2)}deg)`;
+  });
 
   // Sends the form to the backend (/api/contact), which emails it via Nodemailer
   const sendEmail = async (e) => {
@@ -175,11 +187,14 @@ const Contact = () => {
         </motion.div>
 
         {/* ---------- right: form ---------- */}
-        <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }} className="lg:col-span-7">
-          <DepthReveal>
+        <div ref={envelopeRef} className="en lg:col-span-7">
+          <div className="en-back" aria-hidden="true" />
+          <div ref={flapRef} className="en-flap" aria-hidden="true" />
+          <div className="en-window">
+          <div ref={letterRef} className="en-letter">
           <form
             onSubmit={sendEmail}
-            className="rounded-3xl border border-white/10 bg-zinc-950/70 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-8"
+            className="rounded-3xl border border-white/10 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-8"
           >
             {/* Spam trap: hidden from people, bots fill it → backend ignores the message */}
             <input
@@ -262,8 +277,10 @@ const Contact = () => {
               Your details stay private — no spam, ever.
             </p>
           </form>
-          </DepthReveal>
-        </motion.div>
+          </div>
+          </div>
+          <div className="en-front" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );

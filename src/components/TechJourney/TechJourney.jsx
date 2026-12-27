@@ -1,22 +1,12 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaCode,
-  FaBolt,
-  FaReact,
-  FaLayerGroup,
-  FaRocket,
-  FaCheck,
-  FaChevronDown,
-} from "react-icons/fa";
+import { useRef } from "react";
+import { FaCode, FaBolt, FaReact, FaLayerGroup, FaRocket, FaCheck } from "react-icons/fa";
 import SectionHeading from "../SectionHeading";
-import DepthReveal from "../Stage3D/DepthReveal";
+import { clamp01, dwell, useScene } from "../../lib/useScene";
 import "./TechJourney.css";
 
 const commits = [
   {
     id: 1,
-    phase: "01",
     hash: "e5f0a12",
     branch: "main",
     verb: "init",
@@ -30,7 +20,6 @@ const commits = [
   },
   {
     id: 2,
-    phase: "02",
     hash: "9c4db83",
     branch: "feat/interactivity",
     verb: "feat",
@@ -44,7 +33,6 @@ const commits = [
   },
   {
     id: 3,
-    phase: "03",
     hash: "61bea77",
     branch: "feat/react",
     verb: "refactor",
@@ -58,7 +46,6 @@ const commits = [
   },
   {
     id: 4,
-    phase: "04",
     hash: "3faed09",
     branch: "feat/mern-stack",
     verb: "feat",
@@ -72,7 +59,6 @@ const commits = [
   },
   {
     id: 5,
-    phase: "05",
     hash: "d0c4e75",
     branch: "release/production",
     verb: "release",
@@ -87,146 +73,64 @@ const commits = [
   },
 ];
 
-const TechJourney = () => {
-  const [openId, setOpenId] = useState(1);
+const GAP = 1100; // px of depth between two commits
 
-  const toggle = (id) => setOpenId((prev) => (prev === id ? null : id));
+const TechJourney = () => {
+  const sectionRef = useRef(null);
+  const floorRef = useRef(null);
+  const cardRefs = useRef([]);
+
+  // scrolling flies the camera through the commits
+  useScene(sectionRef, (rect, vh) => {
+    const at = dwell(-rect.top / Math.max(rect.height - vh, 1), commits.length);
+    const side = Math.min(window.innerWidth * 0.3, 420);
+    floorRef.current.style.transform = `rotateX(90deg) translateY(${(at * GAP) % 100}px)`;
+    cardRefs.current.forEach((card, i) => {
+      const d = i - at; // 0 = right in front of us, negative = already behind the camera
+      const dir = i % 2 ? 1 : -1;
+      const opacity = d < 0 ? clamp01(1.15 + d * 4) : clamp01(1.35 - d * 0.42);
+      card.style.visibility = opacity ? "visible" : "hidden";
+      card.style.opacity = opacity;
+      card.style.transform = `translate3d(${(d * dir * side).toFixed(1)}px, 0, ${(-d * GAP).toFixed(1)}px) rotateY(${(clamp01(Math.abs(d)) * -dir * 24).toFixed(2)}deg)`;
+      card.style.zIndex = commits.length - i;
+    });
+  });
 
   return (
-    <section
-      id="journey"
-      className="relative overflow-hidden bg-transparent px-6 py-20 md:py-28 md:px-12"
-    >
-      <div className="glow-blob left-1/2 top-0 h-[32rem] w-[48rem] max-w-full -translate-x-1/2" />
-
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <SectionHeading
-          kicker="The Path"
-          before="Developer "
-          highlight="Journey"
-          align="center"
-        />
-
-        {/* plain terminal card (no cursor-following glow — calmer on the eyes) */}
-        <DepthReveal>
-        <div className="tj-terminal">
-          {/* Terminal title bar */}
-          <div className="tj-bar">
-            <div className="tj-lights">
-              <span className="tj-light tj-light--red" />
-              <span className="tj-light tj-light--amber" />
-              <span className="tj-light tj-light--green" />
-            </div>
-            <div className="tj-bar-path">tumit-hasan — ~/journey</div>
-            <div className="tj-bar-spacer" />
-          </div>
-
-          {/* Command line */}
-          <div className="tj-cmd">
-            <span className="tj-prompt">$</span>
-            <span className="tj-cmd-text">git log --graph --oneline --reverse</span>
-            <span className="tj-caret" />
-          </div>
-          <p className="tj-hint">
-            <span className="tj-hint-key">click</span> a commit to{" "}
-            <span className="tj-hint-cmd">git show</span> the full story
-          </p>
-
-          {/* Graph */}
-          <div className="tj-graph">
-            {commits.map((c) => {
+    <section id="journey">
+      <div className="px-6 pt-20 md:pt-28">
+        <SectionHeading kicker="The Path" before="Developer " highlight="Journey" align="center" />
+      </div>
+      <div ref={sectionRef} className="tj" style={{ "--n": commits.length }}>
+        <div className="tj-pin">
+          <div ref={floorRef} className="tj-floor" aria-hidden="true" />
+          <ol className="tj-cards">
+            {commits.map((c, i) => {
               const Icon = c.icon;
-              const open = openId === c.id;
               return (
-                <motion.article
-                  key={c.id}
-                  initial={{ opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-70px" }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className={`tj-commit ${open ? "tj-commit--open" : ""}`}
-                >
-                  {/* dot on the spine */}
-                  <div className="tj-dot-col">
-                    <motion.span
-                      className="tj-dot"
-                      initial={{ scale: 0.5 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={{ once: true, margin: "-45% 0px -45% 0px" }}
-                      transition={{ duration: 0.4, ease: "backOut" }}
-                    >
-                      <Icon className="tj-dot-icon" />
-                    </motion.span>
+                <li key={c.id} ref={(el) => (cardRefs.current[i] = el)} className="tj-card">
+                  <p className="tj-bar">
+                    <span>{c.hash}</span> {c.branch} {c.head && <b>HEAD</b>}
+                  </p>
+                  <div className="tj-body">
+                    <span className="tj-icon"><Icon /></span>
+                    <h3>{c.tagline}</h3>
+                    <p className="tj-msg">{c.verb}: {c.message}</p>
+                    <p className="tj-desc">{c.description}</p>
+                    <ul>
+                      {c.skills.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                    <p className="tj-outcome">
+                      <FaCheck /> {c.outcome}
+                    </p>
                   </div>
-
-                  {/* commit body */}
-                  <div className="tj-commit-body">
-                    {/* one-line header (clickable) */}
-                    <button
-                      className="tj-oneline"
-                      onClick={() => toggle(c.id)}
-                      aria-expanded={open}
-                    >
-                      <span className="tj-hash">{c.hash}</span>
-                      <span className="tj-branch">
-                        <span className="tj-branch-dot" />
-                        {c.branch}
-                      </span>
-                      {c.head && <span className="tj-head-tag">HEAD</span>}
-                      <span className="tj-oneline-msg">
-                        <span className="tj-verb">{c.verb}:</span> {c.message}
-                      </span>
-                      <span className="tj-toggle">
-                        <FaChevronDown />
-                      </span>
-                    </button>
-
-                    {/* expandable detail (git show) */}
-                    <AnimatePresence initial={false}>
-                      {open && (
-                        <motion.div
-                          key="detail"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                          className="tj-detail-wrap"
-                        >
-                          <div className="tj-detail">
-                            <p className="tj-tagline">{c.tagline}</p>
-                            <p className="tj-desc">{c.description}</p>
-
-                            <div className="tj-skills">
-                              {c.skills.map((s, i) => (
-                                <motion.span
-                                  key={s}
-                                  initial={{ opacity: 0, y: 6 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{ delay: 0.12 + i * 0.06 }}
-                                  className="tj-chip"
-                                >
-                                  {s}
-                                </motion.span>
-                              ))}
-                            </div>
-
-                            <div className="tj-outcome">
-                              <span className="tj-outcome-icon">
-                                <FaCheck />
-                              </span>
-                              <span>{c.outcome}</span>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.article>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
-        </DepthReveal>
       </div>
     </section>
   );

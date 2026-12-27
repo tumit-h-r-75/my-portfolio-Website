@@ -4,7 +4,7 @@ import DecryptLabel from "./DecryptLabel";
 import bannerImage from "../assets/myImg.webp";
 
 // Shorter intro = site feels faster. Split starts right after the counter hits 100%.
-const LOAD_DURATION = 1100;
+const LOAD_DURATION = 650;
 const SPLIT_AT = LOAD_DURATION + 50;
 const FINISH_AT = SPLIT_AT + 800;
 
