@@ -4,8 +4,7 @@ import './index.css';
 import { RouterProvider } from 'react-router-dom';
 import router from './router/router';
 import NavigateProvider from './context/NavigateProvider';
-import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import SiteBackground from './components/SiteBackground'; // Import koro
 import Preloader from './components/Preloader';
 import ClickSpark from './components/ClickSpark';
@@ -20,6 +19,13 @@ applyPerfClasses();
 const RootApp = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [introReady, setIntroReady] = useState(false);
+  const [mountSite, setMountSite] = useState(false);
+
+  // paint the intro first, then do the heavy work of mounting the page behind it
+  useEffect(() => {
+    const timer = setTimeout(() => setMountSite(true), 60);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <NavigateProvider>
@@ -36,16 +42,14 @@ const RootApp = () => {
           {/* Background Section */}
           <SiteBackground />
 
-          <AnimatePresence>
-            {isLoading && (
-              <Preloader onReveal={() => setIntroReady(true)} onFinish={() => setIsLoading(false)} />
-            )}
-          </AnimatePresence>
+          {isLoading && (
+            <Preloader onReveal={() => setIntroReady(true)} onFinish={() => setIsLoading(false)} />
+          )}
 
           {/* Main App Content - Transparent background rakte hobe */}
           <div className='site-text-glitch relative z-10 selection:bg-lime-400 selection:text-black'>
             <IntroContext.Provider value={introReady}>
-              <RouterProvider router={router} />
+              {mountSite && <RouterProvider router={router} />}
             </IntroContext.Provider>
           </div>
         </div>

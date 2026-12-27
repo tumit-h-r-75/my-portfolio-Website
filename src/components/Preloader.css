@@ -1,0 +1,99 @@
+/* Entry animation — cube, glowing seam, two swinging doors */
+.pl {
+  --s: clamp(92px, 13vw, 150px);
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  overflow: hidden;
+  perspective: 1300px;
+}
+.pl.is-open { pointer-events: none; }
+
+.pl-door {
+  position: absolute;
+  top: -10%;
+  width: 50.1%;
+  height: 120%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(163, 230, 53, 0.07) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(163, 230, 53, 0.07) 1px, transparent 1px) 0 0 / 64px 64px,
+    #070a04;
+  backface-visibility: hidden;
+  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.pl-door--left { left: 0; justify-content: flex-end; transform-origin: 0 50%; border-right: 2px solid #4d7c0f; }
+.pl-door--right { right: 0; justify-content: flex-start; transform-origin: 100% 50%; border-left: 2px solid #4d7c0f; }
+.is-open .pl-door--left { transform: rotateY(100deg); }
+.is-open .pl-door--right { transform: rotateY(-100deg); }
+
+/* the name is written across both doors, so it splits when they open */
+.pl-door span {
+  margin-top: 34vh;
+  padding: 0 0.16em;
+  font-size: clamp(2.6rem, 11.5vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #f7fee7;
+  text-shadow: 1px 1px 0 #8b9a78, 2px 2px 0 #7c8a6a, 3px 3px 0 #6d7a5d, 4px 4px 0 #5e6950, 5px 5px 0 #4f5943;
+  animation: plName 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.pl-door--right span { color: #a3e635; text-shadow: 1px 1px 0 #6fa31c, 2px 2px 0 #619117, 3px 3px 0 #537e12, 4px 4px 0 #456b0e, 5px 5px 0 #37580a; }
+@keyframes plName { from { opacity: 0; transform: perspective(700px) translateY(70px) rotateX(-80deg); } }
+
+/* loading bar = light rising between the doors */
+.pl-seam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  margin-left: -2px;
+  background: #a3e635;
+  transform-origin: 50% 100%;
+  animation: plSeam var(--load) linear both;
+  transition: opacity 0.2s linear;
+}
+@keyframes plSeam { from { transform: scaleY(0); } }
+.is-open .pl-seam { opacity: 0; }
+
+.pl-cube-spot { position: absolute; left: 50%; top: 40%; transform-style: preserve-3d; }
+.pl-cube {
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(395deg);
+  animation: plCube calc(var(--load) + 100ms) cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes plCube { from { transform: translateY(-70vh) rotateX(-200deg) rotateY(0deg); } }
+.pl-cube b {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--s) * 0.56);
+  background: #171d11;
+  border: 2px solid rgba(163, 230, 53, 0.6);
+  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)) translateZ(calc(var(--s) / 2));
+  transition: transform 0.7s cubic-bezier(0.3, 0, 0.6, 1), opacity 0.35s linear 0.25s;
+}
+.pl-cube b:nth-child(2) { --y: 90deg; }
+.pl-cube b:nth-child(3) { --y: 180deg; }
+.pl-cube b:nth-child(4) { --y: 270deg; }
+.pl-cube b:nth-child(5) { --x: 90deg; background: #a3e635; }
+.pl-cube b:nth-child(6) { --x: -90deg; background: #4d7c0f; }
+.is-open .pl-cube b {
+  opacity: 0;
+  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)) translateZ(calc(var(--s) * 4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl *, .pl { animation: none !important; }
+  .pl-door, .pl-cube b { transition: none; }
+  .pl { transition: opacity 0.2s linear; }
+  .pl.is-open { opacity: 0; }
+  .pl.is-open .pl-door { transform: none; }
+}
