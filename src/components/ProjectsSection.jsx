@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaThLarge } from "react-icons/fa";
@@ -16,6 +16,8 @@ const ProjectsSection = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let mounted = true;
 
@@ -24,8 +26,8 @@ const ProjectsSection = () => {
       .then((data) => {
         if (mounted) setProjects(data);
       })
-      .catch((err) => {
-        if (mounted) setError(err.message);
+      .catch(() => {
+        if (mounted) setError("The projects could not be loaded. Check your connection and try again.");
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -34,7 +36,19 @@ const ProjectsSection = () => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [attempt]);
+
+  const retry = () => {
+    setError("");
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
+
+  // the list is taller than the loader: let the page store the new height
+  const headRef = useRef(null);
+  useEffect(() => {
+    if (!loading) headRef.current.dispatchEvent(new Event("contentloaded", { bubbles: true }));
+  }, [loading]);
 
   const previewProjects = useMemo(() => projects.slice(0, HOME_PREVIEW_COUNT), [projects]);
   const remaining = Math.max(projects.length - HOME_PREVIEW_COUNT, 0);
@@ -47,6 +61,7 @@ const ProjectsSection = () => {
     >
       {/* cinematic heading */}
       <motion.div
+        ref={headRef}
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -67,7 +82,14 @@ const ProjectsSection = () => {
       </motion.div>
 
       {loading && <SiteLoader messages={["Connecting to server", "Fetching projects", "Building case files"]} />}
-      {!loading && error && <p className="text-center text-red-300">{error}</p>}
+      {!loading && error && (
+        <div className="grid justify-items-center gap-5 text-center text-zinc-300">
+          <p>{error}</p>
+          <button type="button" className="btn-3d" onClick={retry}>
+            Try again
+          </button>
+        </div>
+      )}
       {!loading && !error && previewProjects.length === 0 && (
         <p className="text-center text-zinc-400">No projects found in database.</p>
       )}

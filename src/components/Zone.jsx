@@ -13,7 +13,14 @@ const Zone = ({ children, ...props }) => {
       el.style.contentVisibility = "auto";
     };
     // after the first data has arrived and the intro has played
-    const timer = setTimeout(keepSize, 2500);
+    let ready = false;
+    const timer = setTimeout(() => {
+      ready = true;
+      keepSize();
+    }, 2500);
+    // API data can arrive later than that and change the height
+    const onContent = () => ready && keepSize();
+    el.addEventListener("contentloaded", onContent);
     let resizeTimer;
     let width = window.innerWidth;
     const onResize = () => {
@@ -27,6 +34,7 @@ const Zone = ({ children, ...props }) => {
       clearTimeout(timer);
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
+      el.removeEventListener("contentloaded", onContent);
     };
   }, []);
 
