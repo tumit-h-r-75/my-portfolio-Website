@@ -1,0 +1,41 @@
+/* Experience — slabs that stand up from the floor */
+.xp { display: grid; gap: 2.5rem; max-width: 68rem; margin: 0 auto; }
+.xp-row { perspective: 1300px; }
+.xp-slab {
+  display: grid;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #11160c;
+  box-shadow: 0 3px 0 #2c3820, 0 6px 0 #2c3820, 0 9px 0 #2c3820, 0 12px 0 #2c3820;
+  transform-origin: 50% 100%;
+}
+.xp-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 1.2rem 1.4rem;
+  color: #14210a;
+  background: #a3e635;
+}
+.xp-figure strong {
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-shadow: 1px 1px 0 #6fa31c, 2px 2px 0 #6fa31c, 3px 3px 0 #6fa31c, 4px 4px 0 #6fa31c;
+}
+.xp-figure span { font-weight: 600; line-height: 1.25; }
+.xp-body { padding: 1.5rem 1.4rem 1.7rem; }
+.xp-dates { font-size: 0.9rem; font-weight: 600; color: #a3e635; }
+.xp-body h3 { margin-top: 0.2rem; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; color: #fff; }
+.xp-about { margin-top: 0.25rem; color: #b4b8ac; }
+.xp-points { display: grid; gap: 0.6rem; margin-top: 1.2rem; }
+.xp-points li { position: relative; padding-left: 1.7rem; line-height: 1.55; color: #dfe5d3; }
+.xp-points svg { position: absolute; left: 0; top: 0.35em; font-size: 0.9rem; color: #a3e635; }
+.xp-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+.xp-stack li { padding: 0.35rem 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: #eef2e6; background: #222b18; }
+@media (min-width: 800px) {
+  .xp-slab { grid-template-columns: 17rem 1fr; }
+  .xp-figure { flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 2rem; }
+  .xp-body { padding: 2rem 2.4rem 2.2rem; }
+}

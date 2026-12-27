@@ -4,6 +4,7 @@ import Banner from '../components/Banner';
 import About from './About';
 import SkillBar from '../components/SkillBar';
 import Education from '../components/Education';
+import Experience from '../components/Experience';
 import TechJourney from '../components/TechJourney/TechJourney';
 import Workflow from '../components/Workflow/Workflow';
 import ProjectsSection from '../components/ProjectsSection';
@@ -23,6 +24,9 @@ const Home = () => {
             </Zone>
             <Zone>
                 <Education></Education>
+            </Zone>
+            <Zone>
+                <Experience></Experience>
             </Zone>
             <Zone>
                 <TechJourney></TechJourney>

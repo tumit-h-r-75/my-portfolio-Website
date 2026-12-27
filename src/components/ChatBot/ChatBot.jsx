@@ -11,6 +11,11 @@ import {
 /* Predefined knowledge base — rule-based, matched by keywords. */
 const faqs = [
   {
+    q: "Where do you work?",
+    keywords: ["experience", "work at", "where do you work", "company", "exprovia", "firmivra", "job"],
+    a: "I'm a Web Developer at Exprovia since August 2025. Right now I build Firmivra, a multi-tenant business platform, with Next.js, NestJS and PostgreSQL.",
+  },
+  {
     q: "Who is Tumit?",
     keywords: ["who", "about", "yourself", "tumit", "introduce", "you"],
     a: "I'm Tumit Hasan - a MERN Stack Developer from Jashore, Bangladesh with 1+ years of hands-on experience. I turn ideas into fast, responsive web apps with React, Node.js, Express & MongoDB.",
