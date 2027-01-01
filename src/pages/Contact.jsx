@@ -96,7 +96,7 @@ const Contact = () => {
     } catch (error) {
       console.error("FAILED TO SEND MESSAGE:", error);
       Swal.fire({
-        title: "Oops!",
+        title: "Message not sent",
         text: error.message || "Something went wrong while sending your message. Please try again or contact me directly via email.",
         icon: "error",
         background: "#18181b",
